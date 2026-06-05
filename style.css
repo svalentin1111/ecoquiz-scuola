@@ -1,0 +1,132 @@
+:root {
+    /* Variabili CSS per mantenere i colori uniformi ed evitare di scriverli più volte */
+    --bg-main: #f0f4f8; 
+    --card-bg: #ffffff;
+    --text-main: #2d3436;
+    --text-light: #636e72;
+    --primary: #00b894;
+    --secondary: #0984e3;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.08); 
+    --radius: 16px; 
+    
+    --c-plastica: #fbc531;
+    --c-carta: #0984e3;
+    --c-vetro: #00b894;
+    --c-organico: #8B4513;
+    --c-indiff: #2d3436;
+    --c-raee: #d63031;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+body { background-color: var(--bg-main); color: var(--text-main); display: flex; flex-direction: column; min-height: 100vh; }
+.hidden { display: none !important; }
+
+/* HEADER E NAV */
+/* Backdrop-filter crea un effetto vetro sfocato dietro al menu di navigazione */
+header { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(15px); padding: 15px 8%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+.logo { font-size: 1.6rem; font-weight: 700; }
+.logo span { color: var(--primary); }
+nav .nav-btn { background: none; border: none; font-size: 1rem; font-weight: 500; color: var(--text-light); margin-left: 20px; cursor: pointer; padding: 8px 16px; border-radius: 8px; transition: 0.3s; }
+nav .nav-btn:hover, nav .nav-btn.active { color: var(--primary); background: rgba(0, 184, 148, 0.1); }
+
+main { flex: 1; padding: 40px 5%; max-width: 1000px; margin: 0 auto; width: 100%; }
+.section-title { text-align: center; margin-bottom: 30px; color: var(--text-main); }
+
+/* BOTTONI E HERO */
+.hero-container { display: flex; align-items: center; gap: 40px; margin-bottom: 40px; }
+.hero-text h1 { font-size: 3rem; line-height: 1.1; margin-bottom: 20px; }
+.hero-text .highlight { color: var(--primary); }
+.btn-primary { background: var(--primary); color: white; padding: 14px 30px; font-size: 1.1rem; font-weight: 600; border: none; border-radius: 30px; cursor: pointer; box-shadow: 0 8px 20px rgba(0, 184, 148, 0.3); transition: 0.3s; }
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(0, 184, 148, 0.4); }
+.floating-icon { width: 150px; animation: float 4s infinite ease-in-out; }
+.mission-box { background: var(--card-bg); padding: 25px; border-radius: var(--radius); box-shadow: var(--shadow); border-left: 5px solid var(--primary); margin-bottom: 40px; }
+
+/* BARRA PROGRESSO */
+.progress-container { background: var(--card-bg); padding: 20px; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 30px; }
+.progress-texts { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 10px; }
+.progress-bar-bg { width: 100%; height: 8px; background: #e0e0e0; border-radius: 10px; overflow: hidden; }
+/* La barra colorata usa una transizione per muoversi in modo fluido quando cambia la sua larghezza in percentuale */
+#progress-bar-fill { height: 100%; width: 0%; background: var(--primary); transition: 0.5s; }
+
+/* ELEMENTI QUIZ: RIFIUTO E BIDONI */
+.rifiuto-zone { display: flex; justify-content: center; margin-bottom: 50px; }
+/* Il cursore grab indica che l'elemento può essere preso. La pseudo-classe active cambia il cursore mentre si tiene premuto */
+#rifiuto-corrente { background: linear-gradient(145deg, #fff, #f9fbfc); padding: 30px; border-radius: var(--radius); text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.1); border: 2px dashed #b2bec3; cursor: grab; width: 250px; transition: transform 0.2s; }
+#rifiuto-corrente:active { cursor: grabbing; transform: scale(0.95); }
+#emoji-rifiuto { font-size: 4.5rem; margin-bottom: 5px; }
+.drag-hint { font-size: 0.85rem; color: var(--secondary); font-weight: 500; }
+
+.bidoni-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; max-width: 800px; margin: 0 auto; }
+.bidone { background: var(--card-bg); padding: 25px 15px; border-radius: var(--radius); text-align: center; box-shadow: 0 6px 15px rgba(0,0,0,0.06); border-bottom: 8px solid; transition: all 0.3s; cursor: pointer; }
+.bidone-icon { font-size: 2.8rem; margin-bottom: 10px; transition: transform 0.3s; }
+.bidone h4 { font-size: 0.95rem; font-weight: 600; }
+.bidone:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.12); }
+.bidone:hover .bidone-icon { transform: scale(1.1); }
+/* Classe applicata con javascript per evidenziare il bidone quando ci passi sopra con un oggetto trascinato */
+.bidone.drag-over { transform: scale(1.08); border-width: 12px; }
+
+/* Colori Bidoni */
+.b-plastica { border-color: var(--c-plastica); color: #b8860b; }
+.b-carta { border-color: var(--c-carta); color: var(--c-carta); }
+.b-vetro { border-color: var(--c-vetro); color: var(--c-vetro); }
+.b-organico { border-color: var(--c-organico); color: var(--c-organico); }
+.b-indifferenziata { border-color: var(--c-indiff); color: var(--c-indiff); }
+.b-raee { border-color: var(--c-raee); color: var(--c-raee); }
+
+/* SEZIONE GUIDA */
+.random-tip-box { background: var(--card-bg); padding: 30px; border-radius: var(--radius); box-shadow: var(--shadow); text-align: center; margin-bottom: 40px; border: 2px solid var(--primary); }
+.random-tip-box h3 { color: var(--primary); margin-bottom: 10px; }
+#random-tip-text { font-size: 1.1rem; color: var(--text-main); font-weight: 500; min-height: 50px; transition: opacity 0.4s ease; }
+.guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.guide-column h3 { margin-bottom: 20px; color: var(--text-main); border-bottom: 2px solid #e0e0e0; padding-bottom: 10px; }
+
+/* LISTE E MENU A TENDINA */
+.decomp-list { list-style: none; background: var(--card-bg); padding: 20px; border-radius: var(--radius); box-shadow: var(--shadow); }
+.decomp-list li { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px dashed #e0e0e0; }
+.decomp-list li:last-child { border-bottom: none; }
+.decomp-list li strong { color: var(--secondary); background: #f0f4f8; padding: 5px 10px; border-radius: 8px; font-size: 0.9rem; }
+
+.custom-accordion { display: flex; flex-direction: column; gap: 10px; }
+.accordion-item { background: var(--card-bg); border-radius: 10px; box-shadow: var(--shadow); }
+.accordion-header { width: 100%; padding: 18px 20px; border: none; background: none; display: flex; justify-content: space-between; font-size: 1.05rem; font-weight: 600; cursor: pointer; color: var(--text-main); }
+/* Il contenuto parte con altezza massima a zero ed essendo nascosto non si vede. Con javascript questa altezza viene aumentata per creare l'effetto discesa */
+.accordion-content { max-height: 0; overflow: hidden; transition: 0.3s; }
+.content-inner { padding: 0 20px 20px; color: var(--text-light); }
+.accordion-item.active .icon { transform: rotate(45deg); color: var(--primary); }
+
+/* MODALE */
+/* La proprietà pointer-events a none permette ai click di passare attraverso la modale invisibile senza bloccare la pagina */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 2000; opacity: 0; pointer-events: none; transition: 0.3s; }
+/* Quando la modale riceve la classe active ripristiniamo i click e la rendiamo visibile */
+.modal-overlay.active { opacity: 1; pointer-events: all; }
+.modal-box { background: var(--card-bg); padding: 40px; border-radius: var(--radius); text-align: center; max-width: 450px; width: 90%; transform: scale(0.9); transition: 0.3s; box-shadow: 0 25px 60px rgba(0,0,0,0.3); }
+.modal-overlay.active .modal-box { transform: scale(1); }
+.modal-icon { font-size: 4rem; margin-bottom: 15px; }
+.modal-title { font-size: 1.8rem; margin-bottom: 10px; }
+.modal-text { color: var(--text-light); margin-bottom: 25px; line-height: 1.6; }
+
+/* FOOTER */
+footer { background: #1e272e; color: #d2dae2; padding: 40px 5%; text-align: center; }
+.footer-grid { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px; }
+footer h4 { color: white; margin-bottom: 10px; }
+
+/* ANIMAZIONI */
+/* Creiamo delle regole per le animazioni usate nel gioco definendo vari passaggi percentuali per creare movimento */
+.fade-in { animation: fadeIn 0.5s ease; }
+.shake { animation: shake 0.4s; }
+.bounce { animation: bounce 0.5s; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25%, 75% { transform: translateX(-10px); } 50% { transform: translateX(10px); } }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px) scale(1.1); } }
+
+/* RESPONSIVE */
+/* Regole applicate solo quando lo schermo è più piccolo di 768 pixel come su uno smartphone */
+@media (max-width: 768px) {
+    .guide-grid { grid-template-columns: 1fr; }
+    .bidoni-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+    header { flex-direction: column; gap: 10px; }
+    nav .nav-btn { margin-left: 5px; font-size: 0.9rem; }
+    .hero-container { flex-direction: column; text-align: center; }
+}

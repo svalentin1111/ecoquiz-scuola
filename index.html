@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoQuiz Pro | Cittadinanza e Sostenibilità</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">🌍 Eco<span>Quiz</span></div>
+        <nav>
+            <button class="nav-btn active" data-target="home">Home</button>
+            <button class="nav-btn" data-target="quiz">Mettiti alla Prova</button>
+            <button class="nav-btn" data-target="consigli">Guida Ecologica</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="page-section active fade-in">
+            <div class="hero-container">
+                <div class="hero-text">
+                    <h1>Sii il cambiamento.<br><span class="highlight">Fai la differenza.</span></h1>
+                    <p>Metti alla prova le tue conoscenze con il nostro test interattivo ed evita le trappole più comuni della raccolta differenziata.</p>
+                    <button id="btn-inizia" class="btn-primary">Avvia il Quiz 🚀</button>
+                </div>
+                <div class="hero-image-box">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3299/3299935.png" alt="Icona Riciclo" class="floating-icon">
+                </div>
+            </div>
+            <div class="mission-box">
+                <h3>🌱 Perché è importante?</h3>
+                <p>Una corretta separazione riduce l'inquinamento e abbassa i costi di smaltimento per la comunità.</p>
+            </div>
+        </section>
+
+        <section id="quiz" class="page-section hidden">
+            <div class="progress-container">
+                <div class="progress-texts">
+                    <span>Domanda <strong id="progress">1</strong> di <span id="total">0</span></span>
+                    <span>Punteggio: <strong id="score">0</strong></span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div id="progress-bar-fill"></div>
+                </div>
+            </div>
+            
+            <div class="rifiuto-zone">
+                <div id="rifiuto-corrente" draggable="true">
+                    <div id="emoji-rifiuto">❓</div>
+                    <h3 id="nome-rifiuto">Caricamento...</h3>
+                    <p class="drag-hint">Trascina verso il basso ↓</p>
+                </div>
+            </div>
+
+            <div class="bidoni-grid">
+                <div class="bidone b-plastica" data-tipo="plastica">
+                    <div class="bidone-icon"><i class="fa-solid fa-bottle-water"></i></div>
+                    <h4>Plastica/Metalli</h4>
+                </div>
+                <div class="bidone b-carta" data-tipo="carta">
+                    <div class="bidone-icon"><i class="fa-solid fa-box-archive"></i></div>
+                    <h4>Carta</h4>
+                </div>
+                <div class="bidone b-vetro" data-tipo="vetro">
+                    <div class="bidone-icon"><i class="fa-solid fa-wine-bottle"></i></div>
+                    <h4>Vetro</h4>
+                </div>
+                <div class="bidone b-organico" data-tipo="organico">
+                    <div class="bidone-icon"><i class="fa-solid fa-apple-whole"></i></div>
+                    <h4>Organico</h4>
+                </div>
+                <div class="bidone b-indifferenziata" data-tipo="indifferenziata">
+                    <div class="bidone-icon"><i class="fa-solid fa-trash-can"></i></div>
+                    <h4>Indifferenziata</h4>
+                </div>
+                <div class="bidone b-raee" data-tipo="raee">
+                    <div class="bidone-icon"><i class="fa-solid fa-plug"></i></div>
+                    <h4>RAEE</h4>
+                </div>
+            </div>
+        </section>
+
+        <section id="consigli" class="page-section hidden">
+            <div class="section-title">
+                <h2>I Segreti del Riciclo Perfetto 📖</h2>
+            </div>
+            
+            <div class="random-tip-box">
+                <h3>💡 Lo sapevi che?</h3>
+                <p id="random-tip-text">Clicca il pulsante qui sotto per scoprire un consiglio utile per l'ambiente.</p>
+                <button id="btn-random-tip" class="btn-primary" style="margin-top: 15px;">Genera Consiglio 🎲</button>
+            </div>
+
+            <div class="guide-grid">
+                <div class="guide-column">
+                    <h3>Regole e Dubbi Comuni</h3>
+                    <div class="custom-accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header"><span>🧾 Gli Scontrini Fiscali</span><span class="icon">+</span></button>
+                            <div class="accordion-content"><div class="content-inner"><p>Gli scontrini sono in carta termica, vanno nell'<b>Indifferenziata</b>.</p></div></div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header"><span>🍷 Cristallo e Ceramica</span><span class="icon">+</span></button>
+                            <div class="accordion-content"><div class="content-inner"><p>Fondono a temperature diverse dal vetro. Vanno nell'<b>Indifferenziata</b>.</p></div></div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header"><span>📦 Cartone della Pizza</span><span class="icon">+</span></button>
+                            <div class="accordion-content"><div class="content-inner"><p>Pulito va nella <b>Carta</b>. Sporco di olio o cibo va nell'<b>Organico</b>.</p></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="guide-column">
+                    <h3>⏳ Tempi di Decomposizione</h3>
+                    <ul class="decomp-list">
+                        <li><span>🍎 Torsolo di mela</span> <strong>2-4 settimane</strong></li>
+                        <li><span>📰 Quotidiano</span> <strong>6 settimane</strong></li>
+                        <li><span>🧃 Cartone del latte</span> <strong>5 anni</strong></li>
+                        <li><span>🚬 Mozzicone di sigaretta</span> <strong>1-5 anni</strong></li>
+                        <li><span>🥤 Lattina alluminio</span> <strong>10-100 anni</strong></li>
+                        <li><span>🍼 Bottiglia plastica</span> <strong>450 anni</strong></li>
+                        <li><span>🍾 Bottiglia vetro</span> <strong>1-2 Milioni di anni</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-info">
+                <h4>Supporto</h4>
+                <p>📩 <strong>Email:</strong> svalentin.costasco@itis.pr.it</p>
+            </div>
+            <div class="footer-credits">
+                <h4>Sviluppatore</h4>
+                <p>👤 <strong>Valentin C.</strong> - Classe 4ª Informatica</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="feedback-modal">
+        <div class="modal-box">
+            <div class="modal-icon" id="modal-icon">✅</div>
+            <h3 class="modal-title" id="modal-title">Esatto</h3>
+            <p class="modal-text" id="modal-text">Spiegazione qui...</p>
+            <button class="btn-primary" id="btn-next">Prossima Domanda <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
